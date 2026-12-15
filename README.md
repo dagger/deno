@@ -635,4 +635,4 @@ error, an uncaught error, a helper's failing test, a failure outside any
 selected file (the whole-run path), `--parallel`, an unparsable config, and a
 selected file that never ran. `listing-runs-no-tool-check` lists every test
 file with a `testArgs` that breaks every run and asserts no `deno` exec ran.
-Run them with Dagger v1.0.0-beta.22 or later.
+Run them with Dagger v1.0.0-beta.32 or later.
