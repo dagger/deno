@@ -1131,6 +1131,8 @@ type E2e {
       .withNewFile("/work/.git/HEAD", "ref: refs/heads/main\n")
       .withNewFile("/work/dagger.toml", "[modules.deno]\nsource = \"/source\"\n" + settings)
       .withWorkdir("/work")
+      # expect: ANY caches a failing run too: a transient failure replays until
+      # an input changes or the engine cache is pruned.
       .withExec(["/dev/.dagger/dagger"] + args, expect: ANY, daggerInDaggerNewSession: true)
   }
 

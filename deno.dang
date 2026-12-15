@@ -1125,7 +1125,9 @@ type DenoTestFiles @collection {
           + ["--junit-path=/deno-test/report.xml"]
           + targets,
         # A failing test is a result, not an error: raising here would fail
-        # every check the same way and lose which file failed.
+        # every check the same way and lose which file failed. The cost: a
+        # failing run is cached like a passing one, so a flaky failure replays
+        # until an input changes or the engine cache is pruned.
         expect: ANY,
         redirectStdout: "/deno-test/stdout.log",
         redirectStderr: "/deno-test/stderr.log",
