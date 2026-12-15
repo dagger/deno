@@ -238,8 +238,10 @@ type Deno {
   and `base` so that every project's report is read by the same program.
   """
   let reportIndexer: Container! {
+    # The default toolchain's image: the indexer only starts once `deno test`
+    # is done, so an image of its own is one more pull after the tests.
     container
-      .from("denoland/deno:alpine-2.9.3")
+      .from("denoland/deno:alpine-" + fallbackVersion)
       .withoutEntrypoint
       .withEnvVariable("DENO_NO_UPDATE_CHECK", "1")
       .withEnvVariable("NO_COLOR", "1")

@@ -1073,10 +1073,9 @@ type E2e {
   The test report indexer's own unit tests.
   """
   testReportIndexerCheck(ws: Workspace!): Void @check {
-    container
-      .from("denoland/deno:alpine-2.9.3")
-      .withoutEntrypoint
-      .withEnvVariable("DENO_NO_UPDATE_CHECK", "1")
+    # The image the module runs the indexer in: the fallback version's.
+    deno
+      .toolchain(directory.asWorkspace)
       .withDirectory("/src", ws.directory("/helpers/deno-test-report"))
       .withWorkdir("/src")
       .withExec(["deno", "test", "--no-config", "--no-lock", "--no-remote", "main_test.ts"])
