@@ -259,7 +259,7 @@ across all its members and run in one `deno test` at the root (see
 |---|---|---|
 | `lint` | `deno lint` | project / workspace |
 | `type-check` | `deno check` | project / workspace |
-| `format-check` | `deno fmt --check` | project / workspace |
+| `format-check` | `deno fmt`, then `deno fmt --check` if that changed anything | project / workspace |
 | `test` | `deno test` | test file (see [Tests](#tests)) |
 
 `lint`, `type-check` and `format-check` exist on a project (`project …`) and on
@@ -283,9 +283,12 @@ dimension flags narrow together, so passing both selects nothing.
 
 The generators are `deno/projects/format` and `deno/workspaces/format`, and
 their staleness checks `deno/projects/format/stale` and
-`deno/workspaces/format/stale`. `dagger check --help` lists the flags in effect:
-`--deno` (`--by-deno`) selects this module, `--deno-projects` /
-`--deno-workspaces` / `--deno-projects-test-files` a whole dimension.
+`deno/workspaces/format/stale`. `format-check` reuses the staleness check's
+`deno fmt`, so `dagger check` formats each project once; `deno fmt --check`
+only runs to report what isn't formatted. `dagger check --help` lists the
+flags in effect: `--deno` (`--by-deno`) selects this module,
+`--deno-projects` / `--deno-workspaces` / `--deno-projects-test-files` a whole
+dimension.
 
 The collections' own `lint`, `test`, `typeCheck`, `formatCheck` and `format`
 are plain functions, not checks or generators, so `dagger check` never runs the
