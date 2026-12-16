@@ -1182,7 +1182,7 @@ type E2e {
   }
 
   let projectSelection: [String!]! {
-    ["p1/a_test.ts", "p1/b_test.ts", "p2/a_test.ts", "p2/b_test.ts"].map { f => "--deno-projects-test-file=" + f }
+    ["p1/a_test.ts", "p1/b_test.ts", "p2/a_test.ts", "p2/b_test.ts"].map { f => "--deno-test-file=" + f }
   }
 
   """
@@ -1199,7 +1199,7 @@ type E2e {
     selectedCheck(
       ws,
       selectionFixture,
-      ["--deno-workspaces-test-file=ws/m/a_test.ts", "--deno-workspaces-test-file=ws/m/b_test.ts"],
+      ["--deno-test-file=ws/m/a_test.ts", "--deno-test-file=ws/m/b_test.ts"],
       passed: 2,
     )
   }
@@ -1213,7 +1213,7 @@ type E2e {
       .withoutFile("p2/other_test.ts")
       # Unique content, so that this check's runs are not cached by another's.
       .withNewFile("p1/marker_test.ts", "// shared run check\n" + selectionOk)
-    let args = projectSelection + ["--deno-projects-test-file=p1/marker_test.ts"]
+    let args = projectSelection + ["--deno-test-file=p1/marker_test.ts"]
     let result = daggerCheck(ws, fixture, ["-vvv", "--progress=plain", "check", "--generated=false"] + args)
     let output = result.stdout + result.stderr
     assert(result.exitCode == 0, "the selected checks failed:\n" + output)
@@ -1297,7 +1297,7 @@ type E2e {
     selectedCheck(
       ws,
       fixture,
-      ["--deno-projects-test-files"],
+      ["--deno-test-files"],
       passed: 2,
       settings: "\n[modules.deno.settings]\ntestArgs = [\"--parallel\"]\n",
     )
@@ -1331,7 +1331,7 @@ type E2e {
     )
     let output = result.stdout + result.stderr
     assert(result.exitCode == 0, "listing failed:\n" + output)
-    ["--deno-projects-test-file=p1/a_test.ts", "--deno-projects-test-file=p2/other_test.ts", "--deno-workspaces-test-file=ws/m/b_test.ts"].map { key =>
+    ["--deno-test-file=p1/a_test.ts", "--deno-test-file=p2/other_test.ts", "--deno-test-file=ws/m/b_test.ts"].map { key =>
       assert(output.contains(key), "listing missed " + key + ":\n" + output)
     }
     let execs = output.split("\n").filter { line => line.contains("withExec deno") or line.contains("exec deno ") }
@@ -1354,12 +1354,12 @@ type E2e {
     selectedCheck(
       ws,
       fixture,
-      ["--deno-projects-test-files"],
+      ["--deno-test-files"],
       passed: 0,
       failed: 2,
       messages: ["failures outside the selected test files: ./extra.ts", "undiscovered failure"],
     )
-    selectedCheck(ws, fixture, ["--deno-projects-test-file=p/a_test.ts"], passed: 1)
+    selectedCheck(ws, fixture, ["--deno-test-file=p/a_test.ts"], passed: 1)
   }
 
   """
@@ -1370,7 +1370,7 @@ type E2e {
     selectedCheck(
       ws,
       selectionFixture.withNewFile("p1/slow/c_test.ts", selectionOk),
-      projectSelection + ["--deno-projects-test-file=p1/slow/c_test.ts"],
+      projectSelection + ["--deno-test-file=p1/slow/c_test.ts"],
       passed: 4,
       failed: 1,
       messages: ["./slow/c_test.ts did not run"],
