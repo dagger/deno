@@ -1124,7 +1124,8 @@ type E2e {
       .withEnvVariable("NO_COLOR", "1")
       .withDirectory(
         "/source",
-        ws.directory("/", exclude: [".git", ".dagger/modules/e2e/modules"]),
+        # Only what the module loads, so a docs or e2e edit reruns no fixture.
+        ws.directory("/", include: ["dagger-module.toml", "*.dang", "helpers/deno-test-report/main.ts"]),
       )
       .withDirectory("/work", fixture)
       .withNewFile("/work/.git/HEAD", "ref: refs/heads/main\n")
