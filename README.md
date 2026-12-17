@@ -324,7 +324,10 @@ lockfile.
   the checks. Once the selection leaves a file out (or the project holds a
   nested project), the selected files are passed explicitly, in byte order.
   Either way it adds `--junit-path` and the `permissions` and `testArgs`
-  settings, and its exit code is a result, not an error.
+  settings, and its exit code is a result, not an error. So a failing run is
+  cached like a passing one: until one of its inputs changes, `dagger check`
+  replays it, a flaky failure included. Prune the engine cache
+  (`dagger core engine local-cache prune`) to run it again.
 - **The report.** A small indexer reads deno's JUnit report and its stdout
   once and writes one bounded result per selected file (the last 32 KiB of
   each output stream, at most 96 KiB per file), so a check's message stays
