@@ -104,7 +104,11 @@ type DenoProject {
   Check this project's formatting with `deno fmt --check`.
   """
   formatCheck(ws: Workspace!): Void @check {
-    exec(ws, "formatCheck").sync
+    # Shares `format`'s `deno fmt`, which `dagger check` already runs for its
+    # staleness check; `deno fmt --check` only runs to report a failure.
+    if (formatted(ws).changes(source(ws)).isEmpty == false) {
+      exec(ws, "formatCheck").sync
+    }
     null
   }
 
